@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recherche anti-rebond | LT-design app</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:wght@400;500;700&family=Roboto+Mono&display=swap">
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    /* Mise en page de la démonstration uniquement */
+    .recherche { display: grid; gap: var(--space-2); max-width: 560px; }
+    .recherche-label,
+    .compteur dt { color: var(--color-text-muted); font-family: var(--font-label); font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; }
+    .recherche-champ {
+      width: 100%; min-height: 48px; padding: 0 var(--space-4);
+      border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill);
+      background: var(--color-surface); color: var(--color-text); font: inherit;
+    }
+    .recherche-champ::placeholder { color: var(--color-text-muted); }
+    .recherche-champ:focus-visible { border-color: var(--color-primary); }
+
+    .reglage { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; margin-top: var(--space-2); cursor: pointer; }
+    .reglage input { width: 22px; height: 22px; margin: 0; accent-color: var(--color-primary); cursor: pointer; }
+
+    .compteurs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); max-width: 560px; margin: var(--space-4) 0 0; }
+    .compteur { display: grid; gap: var(--space-1); padding: var(--space-3); border-radius: var(--radius-card); background: var(--color-surface); }
+    .compteur dd { margin: 0; font-family: var(--font-titre); font-size: var(--text-2xl); line-height: 1; }
+    .compteur--accent dd { color: var(--color-primary); }
+
+    .resultats { max-width: 720px; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-border); }
+    .resultat { display: grid; gap: var(--space-1); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+    .resultat-titre { font-weight: 700; text-decoration: none; }
+    a.resultat-titre:hover { text-decoration: underline; text-decoration-color: var(--color-primary); text-underline-offset: 4px; }
+    .resultat-meta { color: var(--color-text-muted); font-family: var(--font-label); font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <header class="entete">
+    <a class="logo" href="../../index.html" aria-label="LT Design, retour aux dernières sorties">LT Design</a>
+  </header>
+
+  <main class="contenu">
+    <div class="intro">
+      <h1 class="titre-page">Recherche anti-rebond</h1>
+      <p class="intro-texte">Tape un mot : le filtre ne part que 300 ms après ta dernière frappe, au lieu de tourner à chaque lettre. Décoche l'anti-rebond pour comparer.</p>
+    </div>
+
+    <div class="recherche" role="search">
+      <label class="recherche-label" for="recherche">Rechercher une sortie</label>
+      <input class="recherche-champ" type="search" id="recherche" placeholder="Ex. logo, affiche, meublon" autocomplete="off" spellcheck="false">
+    </div>
+
+    <label class="reglage">
+      <input type="checkbox" id="anti-rebond" checked>
+      Anti-rebond de 300 ms
+    </label>
+
+    <dl class="compteurs">
+      <div class="compteur">
+        <dt>Frappes</dt>
+        <dd id="nb-frappes">0</dd>
+      </div>
+      <div class="compteur compteur--accent">
+        <dt>Filtrages lancés</dt>
+        <dd id="nb-filtrages">0</dd>
+      </div>
+    </dl>
+
+    <p class="compte" id="compte-resultats" aria-live="polite">Chargement des sorties en cours...</p>
+    <ul class="resultats" id="resultats" aria-label="Résultats de la recherche"></ul>
+  </main>
+
+  <script src="debounce.js"></script>
+</body>
+</html>
