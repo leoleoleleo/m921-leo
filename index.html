@@ -40,103 +40,14 @@
       <button type="button" class="filtre" data-filtre="sport" aria-pressed="false">Sport design</button>
       <button type="button" class="filtre" data-filtre="edition" aria-pressed="false">Édition &amp; print</button>
     </div>
-    <p class="compte" id="compte" aria-live="polite">7 sorties</p>
+    <p class="compte" id="compte" aria-live="polite" hidden></p>
 
-    <!-- Les cartes reprennent les fiches de data.json (même id) et mènent au projet sur leotache.ch,
-         en attendant l'écran « Fiche sortie » de l'app. -->
-    <section class="cartes-grille" aria-label="Sorties de LT Design">
-
-      <article class="carte carte--une" data-id="1" data-categorie="clients">
-        <a class="carte-lien" href="https://leotache.ch/projet.html?p=mediamatique-portes-ouvertes-2026">
-          <div class="carte-media">
-            <img class="carte-image" src="https://ljwgtguirnatdbgxfyuh.supabase.co/storage/v1/object/public/project-media/projects/mediamatique-portes-ouvertes-2026-m5vh/plan-de-travail-1-2x-100-2f4rj.webp" alt="Logo des portes ouvertes 2026 : un torii et un soleil corail, avec « Média, Portes ouvertes » et 2026 à la verticale" width="1760" height="2200">
-            <span class="badge">Nouveau</span>
-          </div>
-          <div class="carte-texte">
-            <h2 class="carte-titre">Logo Portes ouvertes 2026</h2>
-            <p class="carte-meta"><span class="etiquette">Des vrais clients</span> <time datetime="2026-11">nov. 2026</time></p>
-          </div>
-        </a>
-        <button type="button" class="carte-favori" aria-pressed="false" aria-label="Favori : Logo Portes ouvertes 2026" hidden><svg class="icone-coeur" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.3s-7.4-4.5-9.2-9C1.6 8 3.6 4.6 7 4.6c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.4 3.4 4.2 6.7-1.8 4.5-9.2 9-9.2 9z"/></svg></button>
-      </article>
-
-      <article class="carte" data-id="2" data-categorie="edition">
-        <a class="carte-lien" href="https://leotache.ch/projet.html?p=deuxieme-peau">
-          <div class="carte-media">
-            <img class="carte-image" src="https://ljwgtguirnatdbgxfyuh.supabase.co/storage/v1/object/public/project-media/projects/deuxieme-peau-12ql/perfect-binding-brochure-mockup-5-dcpdx.webp" alt="Brochure Deuxième Peau sur les armures médiévales, ouverte et fermée, en noir et blanc" width="2200" height="1716" loading="lazy">
-          </div>
-          <div class="carte-texte">
-            <h2 class="carte-titre">Brochure Deuxième Peau</h2>
-            <p class="carte-meta"><span class="etiquette">Édition &amp; print</span> <time datetime="2026-10">oct. 2026</time></p>
-          </div>
-        </a>
-        <button type="button" class="carte-favori" aria-pressed="false" aria-label="Favori : Brochure Deuxième Peau" hidden><svg class="icone-coeur" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.3s-7.4-4.5-9.2-9C1.6 8 3.6 4.6 7 4.6c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.4 3.4 4.2 6.7-1.8 4.5-9.2 9-9.2 9z"/></svg></button>
-      </article>
-
-      <article class="carte" data-id="3" data-categorie="sport">
-        <a class="carte-lien" href="https://leotache.ch/projet.html?p=riat">
-          <div class="carte-media">
-            <img class="carte-image" src="https://leotache.ch/assets/riat/poster.jpg" alt="Affiche de hockey sur glace : Damien Riat en maillot rouge avec ses coéquipiers, et ses statistiques de la saison" width="1417" height="1811" loading="lazy">
-          </div>
-          <div class="carte-texte">
-            <h2 class="carte-titre">Affiche Damien Riat</h2>
-            <p class="carte-meta"><span class="etiquette">Sport design</span> <time datetime="2026-09">sept. 2026</time></p>
-          </div>
-        </a>
-        <button type="button" class="carte-favori" aria-pressed="false" aria-label="Favori : Affiche Damien Riat" hidden><svg class="icone-coeur" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.3s-7.4-4.5-9.2-9C1.6 8 3.6 4.6 7 4.6c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.4 3.4 4.2 6.7-1.8 4.5-9.2 9-9.2 9z"/></svg></button>
-      </article>
-
-      <article class="carte" data-id="4" data-categorie="fictifs">
-        <a class="carte-lien" href="https://leotache.ch/projet.html?p=meublon">
-          <div class="carte-media">
-            <img class="carte-image" src="https://leotache.ch/assets/meublon/hover.jpg" alt="Logo Meublon tracé au pinceau, avec le slogan « Le mobilier en carton qui a du caractère »" width="1080" height="1380" loading="lazy">
-          </div>
-          <div class="carte-texte">
-            <h2 class="carte-titre">Logotype Meublon</h2>
-            <p class="carte-meta"><span class="etiquette">Projets fictifs</span> <time datetime="2026-09">sept. 2026</time></p>
-          </div>
-        </a>
-        <button type="button" class="carte-favori" aria-pressed="false" aria-label="Favori : Logotype Meublon" hidden><svg class="icone-coeur" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.3s-7.4-4.5-9.2-9C1.6 8 3.6 4.6 7 4.6c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.4 3.4 4.2 6.7-1.8 4.5-9.2 9-9.2 9z"/></svg></button>
-      </article>
-
-      <article class="carte" data-id="5" data-categorie="affiches">
-        <a class="carte-lien" href="https://leotache.ch/projet.html?p=cervin">
-          <div class="carte-media">
-            <img class="carte-image" src="https://leotache.ch/assets/cervin/poster.jpg" alt="Affiche Flow State : le Cervin en noir et blanc, lettrage rouge et tracé de la voie" width="1500" height="2122" loading="lazy">
-          </div>
-          <div class="carte-texte">
-            <h2 class="carte-titre">Affiche Flow State</h2>
-            <p class="carte-meta"><span class="etiquette">Affiches</span> <time datetime="2026-06">juin 2026</time></p>
-          </div>
-        </a>
-        <button type="button" class="carte-favori" aria-pressed="false" aria-label="Favori : Affiche Flow State" hidden><svg class="icone-coeur" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.3s-7.4-4.5-9.2-9C1.6 8 3.6 4.6 7 4.6c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.4 3.4 4.2 6.7-1.8 4.5-9.2 9-9.2 9z"/></svg></button>
-      </article>
-
-      <article class="carte" data-id="17" data-categorie="clients">
-        <a class="carte-lien" href="https://leotache.ch/projet.html?p=chearn">
-          <div class="carte-media">
-            <img class="carte-image" src="https://leotache.ch/assets/chearn/cover.jpg" alt="Logo Chearn rouge sur fond clair, identité visuelle complète" width="1080" height="1380" loading="lazy">
-          </div>
-          <div class="carte-texte">
-            <h2 class="carte-titre">Logo Chearn</h2>
-            <p class="carte-meta"><span class="etiquette">Des vrais clients</span> <time datetime="2026-04">avril 2026</time></p>
-          </div>
-        </a>
-        <button type="button" class="carte-favori" aria-pressed="false" aria-label="Favori : Logo Chearn" hidden><svg class="icone-coeur" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.3s-7.4-4.5-9.2-9C1.6 8 3.6 4.6 7 4.6c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.4 3.4 4.2 6.7-1.8 4.5-9.2 9-9.2 9z"/></svg></button>
-      </article>
-
-      <article class="carte" data-id="21" data-categorie="clients">
-        <a class="carte-lien" href="https://leotache.ch/projet.html?p=afmbb">
-          <div class="carte-media">
-            <img class="carte-image" src="https://leotache.ch/assets/afmbb/logo.jpg" alt="Logo AFMBB blanc sur fond bordeaux : un rondin dont la coupe devient une étagère" width="900" height="1150" loading="lazy">
-          </div>
-          <div class="carte-texte">
-            <h2 class="carte-titre">Logo AFMBB</h2>
-            <p class="carte-meta"><span class="etiquette">Des vrais clients</span> <time datetime="2026-04">avril 2026</time></p>
-          </div>
-        </a>
-        <button type="button" class="carte-favori" aria-pressed="false" aria-label="Favori : Logo AFMBB" hidden><svg class="icone-coeur" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.3s-7.4-4.5-9.2-9C1.6 8 3.6 4.6 7 4.6c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.4 3.4 4.2 6.7-1.8 4.5-9.2 9-9.2 9z"/></svg></button>
-      </article>
+    <!-- e3-3 : les cartes sont créées par js/app.js à partir de data.json (fetch).
+         Chaque carte mène au projet sur leotache.ch, en attendant l'écran « Fiche sortie » de l'app. -->
+    <section id="liste-cartes" class="cartes-grille" aria-label="Sorties de LT Design">
+      <noscript>
+        <p class="etat">Active JavaScript pour voir les sorties, ou retrouve tous les projets sur <a href="https://leotache.ch">leotache.ch</a>.</p>
+      </noscript>
     </section>
 
     <div class="vide" id="vide" hidden>
@@ -156,7 +67,7 @@
     <p>© 2026 Léo Tâche · LT Design</p>
   </footer>
 
-  <!-- Un seul fichier JavaScript : il recevra la recette fetch en semaine 11 (e3-3) -->
+  <!-- Un seul fichier JavaScript : fetch de data.json, 4 états, filtres et favoris -->
   <script src="js/app.js"></script>
 </body>
 </html>

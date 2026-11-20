@@ -37,7 +37,7 @@ Benjamin Favre, 20 ans, étudiant en communication visuelle en Suisse romande et
 - On y voit : la liste des sorties de la plus récente à la plus ancienne (vignette, titre, catégorie, date), avec un badge « Nouveau » sur les sorties pas encore vues.
 - On peut y faire : ouvrir une sortie, filtrer par catégorie, accéder aux favoris.
 - Bouton principal : la carte de la sortie (ouvre la fiche)
-- Intégré dans [index.html](index.html) : sortie à la une, filtres par catégorie, compteur de sorties et favoris (cœur sur chaque carte, gardés dans le navigateur, vue « Mes favoris »). La recherche arrive en semaine 12.
+- Intégré dans [index.html](index.html) : les cartes sont créées par [js/app.js](js/app.js) à partir de [data.json](data.json) avec `fetch` (31 sorties, la plus récente à la une). Un message clair s'affiche pendant le chargement, si la liste est vide et en cas d'erreur (avec un bouton « Réessayer »). Aussi : filtres par catégorie, compteur de sorties et favoris (cœur sur chaque carte, gardés dans le navigateur, vue « Mes favoris »). La recherche arrive en semaine 12.
 
 ## Ambiance visuelle
 

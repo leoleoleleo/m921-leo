@@ -16,6 +16,7 @@
   --color-primary: #189CD8;                    /* 10 %, bleu LT Design : 6,27:1 sur le fond */
   --color-primary-hover: #4db6e6;
   --color-on-primary: #0d0d0f;                 /* texte posé sur le bleu : 6,27:1 (le blanc ne fait que 3,09:1) */
+  --color-error: #FF6B5E;                      /* attention / erreur du brief : 7:1 sur le fond */
 
   /* Typographie : les polices de leotache.ch */
   --font-titre: "Archivo Black", "Arial Black", Impact, sans-serif;
@@ -253,7 +254,7 @@ a {
   text-transform: uppercase;
 }
 
-.carte-lien:hover .carte-titre {
+a.carte-lien:hover .carte-titre {
   text-decoration: underline;
   text-decoration-color: var(--color-primary);
   text-underline-offset: 4px;
@@ -468,6 +469,84 @@ a {
   text-transform: uppercase;
 }
 
+/* ---------- Les 4 états du chargement de data.json (e3-3) ---------- */
+/* Le message prend toute la largeur de la grille, quel que soit le nombre de colonnes */
+.cartes-grille > .etat,
+.cartes-grille > noscript {
+  grid-column: 1 / -1;
+}
+
+.etat {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-5) var(--space-4);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+  color: var(--color-text-muted);
+}
+
+.etat-titre {
+  color: var(--color-text);
+  font-family: var(--font-titre);
+  font-size: var(--text-lg);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* Chargement : un message discret et un petit anneau qui tourne */
+.etat-chargement {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-style: solid;
+  border-color: var(--color-border);
+  font-family: var(--font-label);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.etat-chargement::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border-strong);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: tourner .8s linear infinite;
+}
+
+@keyframes tourner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Erreur : la couleur attention du brief, avec un bouton pour réessayer */
+.etat-erreur {
+  border-style: solid;
+  border-color: var(--color-error);
+}
+
+.etat-erreur .etat-titre {
+  color: var(--color-error);
+}
+
+/* Image introuvable : un cadre sobre à la place de l'icône d'image cassée */
+.carte-image--absente {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--color-border-strong);
+  color: var(--color-text-muted);
+  font-family: var(--font-label);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
 /* ---------- Pied de page ---------- */
 .pied {
   max-width: var(--largeur-max);
@@ -511,7 +590,7 @@ a {
   }
 }
 
-/* Grand écran : 3 colonnes (les 6 sorties forment 2 lignes complètes) */
+/* Grand écran : 3 colonnes (sous la sortie à la une, les 30 autres forment 10 lignes complètes) */
 @media (min-width: 1024px) {
   .cartes-grille {
     grid-template-columns: repeat(3, 1fr);
@@ -524,5 +603,7 @@ a {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

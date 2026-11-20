@@ -6,6 +6,7 @@
 | [`schema.json`](schema.json) | Le schéma qui valide `data.json` (atelier S10-AV1) |
 | [`../.vscode/settings.json`](../.vscode/settings.json) | Relie le schéma à `data.json` dans VS Code |
 | [`data-avance.json`](data-avance.json) | Échantillon enrichi avec un lieu, des coordonnées GPS et des horaires (atelier S10-AV2) |
+| [`../js/app.js`](../js/app.js) | Charge `data.json` avec `fetch` et crée les cartes de l'accueil (atelier e3-3) |
 
 ## Une fiche de `data.json`
 
@@ -61,9 +62,24 @@ const d = await fetch("data.json").then(r => r.json());
 d.length === new Set(d.map(f => f.id)).size // true : aucun id en double
 ```
 
+## Affichage dans l'app : `fetch` et les 4 états (e3-3)
+
+`js/app.js` charge `data.json` avec `fetch("./data.json")`, trie les fiches de la plus récente à la plus ancienne (année, puis mois), met la première à la une et crée une carte par fiche. La catégorie de chaque fiche devient la valeur du filtre (`Des vrais clients` → `clients`, etc.) et le mois devient une date courte (`11` → `nov.`).
+
+| État | Quand | Ce que voit l'utilisateur |
+|---|---|---|
+| Chargement | pendant la requête | « Chargement des sorties en cours... » avec un petit anneau qui tourne |
+| Succès | les données sont arrivées | les 31 cartes, les filtres et le compteur « 31 sorties » |
+| Vide | `data.json` contient `[]` | « Aucune sortie pour le moment » et un lien vers le portfolio |
+| Erreur | fichier introuvable (404), réseau coupé ou JSON mal écrit | « Impossible de charger les sorties », un conseil et un bouton « Réessayer » ; le détail technique part dans la console |
+
+Pour tester en local, ouvrir `index.html` avec l'extension **Live Server** de VS Code : l'adresse doit commencer par `http://127.0.0.1`. Ouvert en `file://`, le navigateur bloque `fetch` et l'app affiche l'état erreur.
+
+Tests effectués : les 4 états (réseau lent simulé, `[]`, 404, `./data-inexistant.json`, réseau coupé, JSON mal écrit), le bouton « Réessayer », les filtres et favoris sur les cartes créées, aucune erreur JavaScript dans la console en cas de succès, pas de débordement de 360 à 1200 px, contrastes AA et zones de toucher de 44 px.
+
 ## Images
 
-Les images viennent de [leotache.ch](https://leotache.ch), comme sur l'écran d'accueil. Les 2 fiches du hackathon INV (ids 8 et 9) pointent vers `images/inv-logo.jpg` et `images/inv-charte.jpg` : ces fichiers sont à ajouter dans le dossier `images/` quand le projet sera prêt à être montré.
+Les images viennent de [leotache.ch](https://leotache.ch), comme sur l'écran d'accueil. Les 2 fiches du hackathon INV (ids 8 et 9) pointent vers `images/inv-logo.jpg` et `images/inv-charte.jpg` : ces fichiers sont à ajouter dans le dossier `images/` quand le projet sera prêt à être montré. En attendant, l'app affiche « Visuel bientôt en ligne » à leur place et la console signale les deux fichiers introuvables (404).
 
 ## Données avancées : lieu, coordonnées et horaires
 
