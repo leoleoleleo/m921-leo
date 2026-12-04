@@ -37,13 +37,25 @@ Benjamin Favre, 20 ans, étudiant en communication visuelle en Suisse romande et
 - On y voit : la liste des sorties de la plus récente à la plus ancienne (vignette, titre, catégorie, date), avec un badge « Nouveau » sur les sorties pas encore vues.
 - On peut y faire : ouvrir une sortie, filtrer par catégorie, accéder aux favoris.
 - Bouton principal : la carte de la sortie (ouvre la fiche)
-- Intégré dans [index.html](index.html) : les cartes sont créées par [js/app.js](js/app.js) à partir de [data.json](data.json) avec `fetch` (31 sorties, la plus récente à la une). Un message clair s'affiche pendant le chargement, si la liste est vide et en cas d'erreur (avec un bouton « Réessayer »). Aussi : filtres par catégorie, compteur de sorties et favoris (cœur sur chaque carte, gardés dans le navigateur, vue « Mes favoris »). La recherche arrive en semaine 12.
+- Intégré dans [index.html](index.html) : les cartes sont créées par [js/app.js](js/app.js) à partir de [data.json](data.json) avec `fetch` (31 sorties, la plus récente à la une). Pendant le chargement, des cartes grises pulsent (skeleton) ; un message clair s'affiche si la liste est vide et en cas d'erreur (avec un bouton « Réessayer »). Aussi : filtres par catégorie, compteur de sorties et favoris (cœur sur chaque carte, gardés dans le navigateur, vue « Mes favoris »). La recherche arrive en semaine 12.
 
 ## Ambiance visuelle
 
 Sombre et sobre, comme une galerie : l'interface s'efface pour laisser toute la place aux visuels de LT Design. Grands titres, peu d'éléments décoratifs. Le bleu LT Design sert uniquement d'accent (badge « Nouveau », favoris, bouton principal).
 
 L'app reprend l'identité du portfolio [leotache.ch](https://leotache.ch) : mêmes couleurs, mêmes polices, mêmes catégories. Un fan passe de l'un à l'autre sans changer d'univers.
+
+## Micro-interactions
+
+Trois mouvements courts (150 à 300 ms, `ease-out`), chacun au service de la personne qui utilise l'app. Ils restent jusqu'au rendu final.
+
+| Micro-interaction | À quoi ça sert | Où |
+|---|---|---|
+| Survol et focus : la carte se soulève de 4 px avec une ombre ; les boutons changent de couleur en douceur | « je suis cliquable » | cartes, filtres, cœurs, boutons |
+| Fondu des cartes | la liste n'apparaît pas d'un coup après le `fetch`, ni quand on change de filtre | grille de l'accueil |
+| Retour au clic : le bouton s'enfonce, le filtre actif se remplit, le cœur fait un petit bond | « c'est pris en compte » | filtres, cœurs, boutons |
+
+En bonus, des cartes grises qui pulsent (skeleton) montrent que ça charge. Seules `transform` et `opacity` sont animées. Si la personne a activé « Réduire les animations » dans son système (`prefers-reduced-motion`), plus rien ne bouge : les états restent visibles (bordure, ombre, couleurs), sans mouvement.
 
 ## Typographie
 

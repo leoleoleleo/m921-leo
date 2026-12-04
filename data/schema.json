@@ -81,8 +81,8 @@
           }
         },
         "image": {
-          "description": "Adresse de l'image : https:// pour une image en ligne, images/ pour un fichier du dépôt.",
-          "type": "string",
+          "description": "Adresse de l'image : https:// pour une image en ligne, images/ pour un fichier du dépôt, null si le visuel n'est pas encore en ligne (l'app affiche « Visuel bientôt en ligne »).",
+          "type": ["string", "null"],
           "pattern": "^(https://|images/).+\\.(jpg|jpeg|png|webp|svg)$"
         },
         "alt": {

@@ -23,7 +23,7 @@
 | `estNouveau` | booléen | `true` affiche le badge « Nouveau » | `true` |
 | `estCommande` | booléen | `true` pour un mandat réel | `true` |
 | `tags` | tableau de textes | 1 à 6 mots-clés en minuscules, sans doublon | `["logo", "japon"]` |
-| `image` | texte | commence par `https://` ou `images/`, finit par jpg, png, webp ou svg | `"https://leotache.ch/assets/riat/poster.jpg"` |
+| `image` | texte ou `null` | commence par `https://` ou `images/`, finit par jpg, png, webp ou svg ; `null` si le visuel n'est pas encore en ligne | `"https://leotache.ch/assets/riat/poster.jpg"` |
 | `alt` | texte | 10 à 200 caractères, décrit l'image | `"Affiche de hockey sur glace…"` |
 | `lien` | texte ou `null` | commence par `https://`, `null` si le projet n'est pas encore publié | `"https://leotache.ch/projet.html?p=riat"` |
 
@@ -68,7 +68,7 @@ d.length === new Set(d.map(f => f.id)).size // true : aucun id en double
 
 | État | Quand | Ce que voit l'utilisateur |
 |---|---|---|
-| Chargement | pendant la requête | « Chargement des sorties en cours... » avec un petit anneau qui tourne |
+| Chargement | pendant la requête | des cartes grises qui pulsent (skeleton, s13) ; « Chargement des sorties en cours... » est lu par les lecteurs d'écran |
 | Succès | les données sont arrivées | les 31 cartes, les filtres et le compteur « 31 sorties » |
 | Vide | `data.json` contient `[]` | « Aucune sortie pour le moment » et un lien vers le portfolio |
 | Erreur | fichier introuvable (404), réseau coupé ou JSON mal écrit | « Impossible de charger les sorties », un conseil et un bouton « Réessayer » ; le détail technique part dans la console |
@@ -79,7 +79,7 @@ Tests effectués : les 4 états (réseau lent simulé, `[]`, 404, `./data-inexis
 
 ## Images
 
-Les images viennent de [leotache.ch](https://leotache.ch), comme sur l'écran d'accueil. Les 2 fiches du hackathon INV (ids 8 et 9) pointent vers `images/inv-logo.jpg` et `images/inv-charte.jpg` : ces fichiers sont à ajouter dans le dossier `images/` quand le projet sera prêt à être montré. En attendant, l'app affiche « Visuel bientôt en ligne » à leur place et la console signale les deux fichiers introuvables (404).
+Les images viennent de [leotache.ch](https://leotache.ch), comme sur l'écran d'accueil. Les 2 fiches du hackathon INV (ids 8 et 9) ont `"image": null` : le projet n'est pas encore montré en ligne. L'app affiche « Visuel bientôt en ligne » à leur place, sans demander de fichier qui n'existe pas (la console reste vide). Quand les visuels seront prêts : les mettre dans un dossier `images/` (par exemple `images/inv-logo.jpg` et `images/inv-charte.jpg`) et remplacer `null` par ces chemins.
 
 ## Données avancées : lieu, coordonnées et horaires
 

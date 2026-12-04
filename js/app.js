@@ -31,6 +31,8 @@
 
   const MOIS = ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 
+  const CADRE_ABSENT = '<div class="carte-image carte-image--absente"><span>Visuel bientôt en ligne</span></div>';
+
   const ICONE_COEUR = '<svg class="icone-coeur" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.3s-7.4-4.5-9.2-9C1.6 8 3.6 4.6 7 4.6c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.4 3.4 4.2 6.7-1.8 4.5-9.2 9-9.2 9z"/></svg>';
 
   // Les textes de data.json passent par innerHTML : on neutralise les caractères spéciaux du HTML
@@ -62,11 +64,16 @@
       : '<div class="carte-lien">';
     const finLien = sortie.lien ? "</a>" : "</div>";
 
+    // Pas encore de visuel en ligne (image: null) : un cadre « bientôt » au lieu d'un fichier introuvable
+    const visuel = sortie.image
+      ? `<img class="carte-image" src="${echapper(sortie.image)}" alt="${echapper(sortie.alt)}" ${chargement}>`
+      : CADRE_ABSENT;
+
     return `
       <article class="carte${estALaUne ? " carte--une" : ""}" data-id="${sortie.id}" data-categorie="${FILTRES[sortie.categorie] || ""}">
         ${debutLien}
           <div class="carte-media">
-            <img class="carte-image" src="${echapper(sortie.image)}" alt="${echapper(sortie.alt)}" ${chargement}>
+            ${visuel}
             ${badge}
           </div>
           <div class="carte-texte">
@@ -78,14 +85,10 @@
       </article>`;
   }
 
-  // Image introuvable (ex. visuels INV pas encore en ligne) : un cadre propre remplace l'icône d'image cassée
+  // Image introuvable (lien cassé, site du portfolio hors ligne) : le même cadre remplace l'icône d'image cassée
   function remplacerImageManquante(image) {
-    const cadre = document.createElement("div");
-    cadre.className = "carte-image carte-image--absente";
-    cadre.setAttribute("role", "img");
-    cadre.setAttribute("aria-label", image.alt);
-    cadre.innerHTML = "<span>Visuel bientôt en ligne</span>";
-    image.replaceWith(cadre);
+    image.insertAdjacentHTML("afterend", CADRE_ABSENT);
+    image.remove();
   }
 
   // s13 : carte grise qui pulse pendant le chargement (skeleton), cachée aux lecteurs d'écran

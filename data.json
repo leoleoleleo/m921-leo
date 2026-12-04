@@ -123,7 +123,7 @@
     "estNouveau": false,
     "estCommande": true,
     "tags": ["logo", "hackathon", "nord vaudois"],
-    "image": "images/inv-logo.jpg",
+    "image": null,
     "alt": "Logo INV : monogramme fin avec un V en forme de bouclier et une barre rose verticale, sur fond sombre",
     "lien": null
   },
@@ -139,7 +139,7 @@
     "estNouveau": false,
     "estCommande": true,
     "tags": ["charte", "hackathon", "symboles"],
-    "image": "images/inv-charte.jpg",
+    "image": null,
     "alt": "Pages de la charte INV avec la palette sombre, bleu clair et rose, et les symboles + & % *",
     "lien": null
   },
