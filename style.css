@@ -122,6 +122,16 @@ a {
   top: var(--space-2);
 }
 
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Le titre reçoit le focus quand on passe d'une vue à l'autre : pas de contour sur un titre */
 [tabindex="-1"]:focus {
   outline: none;
@@ -575,33 +585,47 @@ a.carte-lien:hover .carte-titre {
   text-transform: uppercase;
 }
 
-/* Chargement : un message discret et un petit anneau qui tourne */
-.etat-chargement {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  border-style: solid;
-  border-color: var(--color-border);
-  font-family: var(--font-label);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+/* Chargement (s13) : un skeleton, des cartes grises qui pulsent à la place des vraies.
+   « Ça charge, ce n'est pas cassé », et la page ne saute pas quand les cartes arrivent. */
+.carte-squelette {
+  display: grid;
+  gap: var(--space-2);
+  padding: 6px 6px var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
 }
 
-.etat-chargement::before {
-  content: "";
-  flex: none;
-  width: 20px;
-  height: 20px;
-  border: 2px solid var(--color-border-strong);
-  border-top-color: var(--color-primary);
-  border-radius: 50%;
-  animation: tourner .8s linear infinite;
+.squelette {
+  border-radius: var(--radius-pill);
+  background: rgba(242, 242, 242, .1);
+  animation: pulsation 1.4s ease-in-out infinite;
 }
 
-@keyframes tourner {
-  to {
-    transform: rotate(360deg);
+.squelette.carte-image {
+  border-radius: var(--radius-image);
+  margin-bottom: var(--space-2);
+}
+
+.carte-squelette--une .carte-image {
+  aspect-ratio: 4 / 3; /* comme la vraie sortie à la une */
+}
+
+.squelette-titre {
+  width: 75%;
+  height: 24px;
+  margin-inline: var(--space-2);
+}
+
+.squelette-ligne {
+  width: 45%;
+  height: 14px;
+  margin-inline: var(--space-2);
+}
+
+/* Une opacité qui va et vient : le seul mouvement infini de l'app, coupé si l'on réduit les animations */
+@keyframes pulsation {
+  50% {
+    opacity: .4;
   }
 }
 
@@ -661,9 +685,14 @@ a.carte-lien:hover .carte-titre {
     gap: var(--space-4);
   }
 
-  /* La sortie à la une occupe toute la largeur */
-  .carte--une {
+  /* La sortie à la une occupe toute la largeur (et son skeleton aussi) */
+  .carte--une,
+  .carte-squelette--une {
     grid-column: 1 / -1;
+  }
+
+  .carte-squelette--une .carte-image {
+    aspect-ratio: 16 / 9;
   }
 
   .carte--une .carte-image {
@@ -678,13 +707,25 @@ a.carte-lien:hover .carte-titre {
   }
 }
 
-/* ---------- Accessibilité ---------- */
+/* ---------- Accessibilité : réduire les animations (s13, WCAG 2.3.3) ---------- */
+/* Règle obligatoire : si la personne a activé « Réduire les animations » dans son système,
+   plus aucune transition ni animation (fondu, bond, pulsation du skeleton). */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Pas de saut non plus : la carte survolée change d'état (bordure, ombre) sans bouger,
+     et les boutons ne s'enfoncent plus */
+  .carte:hover,
+  .carte:focus-within,
+  .bouton:active,
+  .filtre:active,
+  .carte-favori:active {
+    transform: none;
   }
 }

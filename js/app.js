@@ -88,6 +88,15 @@
     image.replaceWith(cadre);
   }
 
+  // s13 : carte grise qui pulse pendant le chargement (skeleton), cachée aux lecteurs d'écran
+  function creerSquelette(estALaUne) {
+    return '<div class="carte-squelette' + (estALaUne ? " carte-squelette--une" : "") + '" aria-hidden="true">' +
+      '<div class="squelette carte-image"></div>' +
+      '<div class="squelette squelette-titre"></div>' +
+      '<div class="squelette squelette-ligne"></div>' +
+    "</div>";
+  }
+
   // ---------- Les 4 états de l'interface ----------
   let sortiesChargees = false;
 
@@ -101,9 +110,12 @@
   }
 
   async function chargerSorties() {
-    // État 1 · Chargement
+    // État 1 · Chargement (skeleton)
     conteneur.setAttribute("aria-busy", "true");
-    afficherEtat('<p class="etat etat-chargement" role="status">Chargement des sorties en cours...</p>');
+    afficherEtat(
+      '<p class="visuellement-cache" role="status">Chargement des sorties en cours...</p>' +
+      creerSquelette(true) + creerSquelette(false) + creerSquelette(false) + creerSquelette(false)
+    );
 
     try {
       const reponse = await fetch("./data.json");
@@ -218,6 +230,15 @@
     vide.hidden = !(seulementFavoris && visibles === 0);
   }
 
+  // s13 : après un changement de filtre ou de vue, les cartes affichées réapparaissent en fondu.
+  // On coupe leur animation, le navigateur l'oublie, puis on la rend : elle repart du début.
+  function rejouerApparition() {
+    const visibles = conteneur.querySelectorAll(".carte:not([hidden])");
+    visibles.forEach(function (carte) { carte.style.animation = "none"; });
+    void conteneur.offsetWidth;
+    visibles.forEach(function (carte) { carte.style.animation = ""; });
+  }
+
   // ---------- Filtres ----------
   boutonsFiltre.forEach(function (bouton) {
     bouton.addEventListener("click", function () {
@@ -226,6 +247,7 @@
         b.setAttribute("aria-pressed", String(b === bouton));
       });
       mettreAJour();
+      rejouerApparition();
     });
   });
 
@@ -263,6 +285,7 @@
   window.addEventListener("hashchange", function () {
     if (location.hash === "#contenu") return; // lien « Aller au contenu »
     mettreAJour();
+    rejouerApparition();
     titre.focus();
   });
 
@@ -271,6 +294,7 @@
     evenement.preventDefault();
     history.pushState(null, "", location.pathname);
     mettreAJour();
+    rejouerApparition();
     titre.focus();
   });
   window.addEventListener("popstate", mettreAJour);
