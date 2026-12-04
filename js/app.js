@@ -239,6 +239,11 @@
       else favoris.add(id);
       enregistrerFavoris();
       mettreAJour();
+
+      // s13 : petit bond du cœur, « c'est pris en compte ». On relance l'animation à chaque clic.
+      coeur.classList.remove("bond");
+      void coeur.offsetWidth; // force le navigateur à oublier l'animation précédente
+      coeur.classList.add("bond");
       return;
     }
 
@@ -246,6 +251,12 @@
       titre.focus(); // le bouton va disparaître : le focus clavier repart du titre
       chargerSorties();
     }
+  });
+
+  // Le bond terminé, on retire la classe : il ne se rejouera pas quand un filtre réaffiche la carte
+  conteneur.addEventListener("animationend", function (evenement) {
+    const coeur = evenement.target.closest(".carte-favori");
+    if (coeur) coeur.classList.remove("bond");
   });
 
   // ---------- Passage entre « Dernières sorties » et « Mes favoris » ----------

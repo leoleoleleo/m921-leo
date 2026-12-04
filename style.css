@@ -372,7 +372,15 @@ a.carte-lien:hover .carte-titre {
 }
 
 .bouton {
-  transition: background-color var(--duree) ease;
+  transition:
+    background-color var(--duree) ease,
+    transform var(--duree-rapide) var(--courbe);
+}
+
+/* Micro-interaction 3 (s13) : retour au clic, « c'est pris en compte ».
+   Le bouton s'enfonce un instant sous le doigt. */
+.bouton:active {
+  transform: scale(.97);
 }
 
 .bouton:hover {
@@ -422,7 +430,13 @@ a.carte-lien:hover .carte-titre {
   transition:
     color var(--duree) ease,
     background-color var(--duree) ease,
-    border-color var(--duree) ease;
+    border-color var(--duree) ease,
+    transform var(--duree-rapide) var(--courbe);
+}
+
+/* Le filtre touché s'enfonce, puis se remplit en douceur quand il devient actif */
+.filtre:active {
+  transform: scale(.95);
 }
 
 .filtre:hover {
@@ -489,7 +503,23 @@ a.carte-lien:hover .carte-titre {
 .carte-favori {
   transition:
     color var(--duree) ease,
-    border-color var(--duree) ease;
+    border-color var(--duree) ease,
+    transform var(--duree-rapide) var(--courbe);
+}
+
+.carte-favori:active {
+  transform: scale(.9);
+}
+
+/* Le cœur fait un petit bond quand on le touche (classe ajoutée par app.js au clic) */
+.carte-favori.bond .icone-coeur {
+  animation: bond var(--duree-apparition) var(--courbe);
+}
+
+@keyframes bond {
+  50% {
+    transform: scale(1.3);
+  }
 }
 
 .carte-favori:hover {
