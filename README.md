@@ -1,5 +1,11 @@
 # m921 leoleoleleo
 
+## Voir l'application en ligne
+
+**LT-design app** : [leoleoleleo.github.io/m921-leo](https://leoleoleleo.github.io/m921-leo/)
+
+Démos des ateliers : [container queries (S09)](https://leoleoleleo.github.io/m921-leo/exercices/s09/demo.html) · [recherche anti-rebond (S12)](https://leoleoleleo.github.io/m921-leo/exercices/s12/demo.html)
+
 **17ans** je veux créer mon entreprise et je suis sportifs
 
 ## je veux apprendre l'entreprenaria et l'ia
